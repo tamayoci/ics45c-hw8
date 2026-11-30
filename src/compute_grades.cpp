@@ -91,3 +91,13 @@ void Student::compute_grade()
     compute_hw_avg();
     compute_course_score();
 }
+
+std::strong_ordering Student::operator<=>(const Student& other) const
+{
+    if (last_name == other.last_name) {
+        return first_name <=> other.first_name;
+    }
+
+    return last_name <=> other.last_name;
+}
+
