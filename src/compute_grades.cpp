@@ -46,3 +46,17 @@ void Student::compute_quiz_avg()
     quiz_avg = static_cast<double>(total - lowest) / (quiz.size() - 1);
 }
 
+void Student::compute_hw_avg()
+{
+    if (hw.empty()) {
+        hw_avg = 0;
+        return;
+    }
+    int total =
+        std::accumulate(hw.begin(),
+                        hw.end(),
+                        0);
+    hw_avg =
+        static_cast<double>(total)
+        / hw.size();
+}
