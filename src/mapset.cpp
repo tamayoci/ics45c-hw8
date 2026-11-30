@@ -17,3 +17,15 @@ std::string to_lowercase(const std::string& str)
 
     return result;
 }
+
+std::set<std::string> load_stopwords(std::istream& stopwords)
+{
+    std::set<std::string> result;
+
+    std::transform(std::istream_iterator<std::string>{stopwords},
+                   std::istream_iterator<std::string>{},
+                   std::inserter(result, result.begin()),
+                   to_lowercase);
+
+    return result;
+}
