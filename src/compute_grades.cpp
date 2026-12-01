@@ -178,3 +178,46 @@ std::ostream& operator<<(std::ostream& out,
 
     return out;
 }
+
+void Gradebook::compute_grades()
+{
+    std::ranges::for_each(students,
+                          [](Student& s) {
+                              s.compute_grade();
+                          });
+}
+
+void Gradebook::sort()
+{
+    std::ranges::sort(students);
+}
+
+void Gradebook::validate() const
+{
+    std::ranges::for_each(students,
+                          [](const Student& s) {
+                              s.validate();
+                          });
+}
+
+std::istream& operator>>(std::istream& in,
+                         Gradebook& b)
+{
+    Student s;
+    while (in >> s) {
+        b.students.push_back(s);
+        s = Student{};
+    }
+    return in;
+}
+
+std::ostream& operator<<(std::ostream& out,
+                         const Gradebook& b)
+{
+    std::ranges::for_each(b.students,
+                          [&](const Student& s) {
+                              out << s << '\n';
+                          });
+
+    return out;
+}
