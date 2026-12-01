@@ -153,3 +153,28 @@ std::istream& operator>>(std::istream& in,
     return in;
 }
 
+std::ostream& operator<<(std::ostream& out,
+                         const Student& s)
+{
+    out << std::left << std::setw(8)
+        << "Name:" << s.first_name
+        << ' ' << s.last_name << '\n';
+
+    out << std::left << std::setw(8)
+        << "HW Ave:" << s.hw_avg << '\n';
+
+    out << std::left << std::setw(8)
+        << "QZ Ave:" << s.quiz_avg << '\n';
+
+    out << std::left << std::setw(8)
+        << "Final:" << s.final_score << '\n';
+
+    out << std::left << std::setw(8)
+        << "Total:" << s.course_score << '\n';
+
+    out << std::left << std::setw(8)
+        << "Grade:" << s.course_grade
+        << "\n";
+
+    return out;
+}
