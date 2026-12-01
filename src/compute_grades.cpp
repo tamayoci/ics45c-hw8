@@ -107,3 +107,49 @@ bool Student::operator==(const Student& other) const
         && first_name == other.first_name;
 }
 
+std::istream& operator>>(std::istream& in,
+                         Student& s)
+{
+    std::string line;
+
+    while (std::getline(in, line)
+           && !line.empty()) {
+
+        std::stringstream ss{line};
+        std::string label;
+        ss >> label;
+
+        if (label == "Name") {
+
+            ss >> s.first_name;
+            std::getline(ss, s.last_name);
+
+            if (!s.last_name.empty()
+                && s.last_name[0] == ' ') {
+                s.last_name.erase(0, 1);
+            }
+        }
+        else if (label == "Quiz") {
+
+            std::copy(
+                std::istream_iterator<int>{ss},
+                std::istream_iterator<int>{},
+                std::back_inserter(s.quiz)
+            );
+        }
+        else if (label == "HW") {
+
+            std::copy(
+                std::istream_iterator<int>{ss},
+                std::istream_iterator<int>{},
+                std::back_inserter(s.hw)
+            );
+        }
+        else if (label == "Final") {
+
+            ss >> s.final_score;
+        }
+    }
+    return in;
+}
+
